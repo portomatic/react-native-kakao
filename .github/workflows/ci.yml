@@ -43,7 +43,7 @@ jobs:
         run: ':'
 
   lint:
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -207,7 +207,7 @@ jobs:
   build-ios:
     needs: changes
     if: needs.changes.outputs.ios == 'true'
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 45
     env:
       E2E_IOS_APP: build/e2e/ios-build/Build/Products/Release-iphonesimulator/KakaoExample.app
@@ -368,7 +368,7 @@ jobs:
             runner: ubuntu-latest
           - platform: ios
             runner: macos-latest
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ (matrix.runner == 'macos-latest') && 'xcode-27' || matrix.runner }}
     timeout-minutes: 60
     steps:
       - name: Checkout
