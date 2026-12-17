@@ -1,5 +1,6 @@
 name: CI
 on:
+  workflow_dispatch: {}
   pull_request:
     branches:
       - main
@@ -15,7 +16,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: "t5host-1fa8e1332ce095df1019-parked"
     permissions:
       actions: read
       contents: read
@@ -43,7 +44,7 @@ jobs:
         run: ':'
 
   lint:
-    runs-on: macos-latest
+    runs-on: "t5host-1fa8e1332ce095df1019-0"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -105,7 +106,7 @@ jobs:
   build-android:
     needs: changes
     if: needs.changes.outputs.android == 'true'
-    runs-on: ubuntu-latest
+    runs-on: "t5host-1fa8e1332ce095df1019-parked"
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -207,7 +208,7 @@ jobs:
   build-ios:
     needs: changes
     if: needs.changes.outputs.ios == 'true'
-    runs-on: macos-latest
+    runs-on: "t5host-1fa8e1332ce095df1019-parked"
     timeout-minutes: 45
     env:
       E2E_IOS_APP: build/e2e/ios-build/Build/Products/Release-iphonesimulator/KakaoExample.app
@@ -368,7 +369,7 @@ jobs:
             runner: ubuntu-latest
           - platform: ios
             runner: macos-latest
-    runs-on: ${{ matrix.runner }}
+    runs-on: "t5host-1fa8e1332ce095df1019-parked"
     timeout-minutes: 60
     steps:
       - name: Checkout
@@ -396,7 +397,7 @@ jobs:
   ci-result:
     needs: [changes, lint, build-android, build-ios, build-minimum]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: "t5host-1fa8e1332ce095df1019-parked"
     steps:
       - name: Verify required CI results
         shell: bash
@@ -427,7 +428,7 @@ jobs:
   e2e-report:
     needs: [changes, build-android, build-ios]
     if: always() && !cancelled() && (needs.changes.outputs.android == 'true' || needs.changes.outputs.ios == 'true') && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: "t5host-1fa8e1332ce095df1019-parked"
     permissions:
       actions: read
       contents: read
